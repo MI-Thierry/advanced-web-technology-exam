@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS</title>
+</head>
+
+<body>
+    <h1>RP MUSANZE COLLEGE-EMPLOYEE REGISTRATION</h1>
+    <form action="/" method="post">
+        <label>
+            Employee Code*
+            <input type="text" name="employeeCode" value="<%= employee?.employeeCode ?? "" %>" required><br>
+        </label>
+        <label>
+            First Name*
+            <input type="text" name="firstName" value="<%= employee?.firstName ?? "" %>" required>
+        </label>
+        <label>
+            Last Name*
+            <input type="text" name="lastName" value="<%= employee?.lastName ?? "" %>" required><br>
+        </label>
+
+        <label>
+            Gender*
+            <input type="radio" name="gender" value="Male" <%= employee?.gender === "Male" ? "checked" : "" %>>Male
+            <input type="radio" name="gender" value="Female" <%= employee?.gender === "Female" ? "checked" : "" %>>Female<br>
+        </label>
+        
+        <label>
+            Date of Birth*
+            <input type="date" name="dateOfBirth" value="<%= employee?.dateOfBirth ?? "" %>" required><br>
+        </label>
+
+        <label>
+            Email*
+            <input type="email" name="email" value="<%= employee?.email ?? "" %>" required><br>
+        </label>
+
+        <label>
+            Phone*
+            <input type="tel" name="phone" value="<%= employee?.phone ?? "" %>" required><br>
+        </label>
+
+        <label>
+            Department*
+            <input type="text" name="department" value="<%= employee?.department ?? "" %>" required><br>
+        </label>
+
+         <label>
+            Position*
+            <input type="text" name="position" value="<%= employee?.position ?? "" %>" required><br>
+        </label>
+
+        <label>
+            Salary*
+            <input type="number" name="salary" value="<%= employee?.salary ?? "" %>" required>
+            FRW <br>
+        </label>
+
+        <label>
+            Hired Date*
+            <input type="date" name="hiredDate" value="<%= employee?.hiredDate ?? "" %>" required>
+            FRW <br>
+        </label>
+
+        <label>
+            Address*
+            <input type="text" name="address" value="<%= employee?.address ?? "" %>" required><br>
+        </label>
+
+        <button type="submit" name="action" value="save">Save</button>
+        <button type="submit" name="action" value="update">Update</button>
+        <button type="reset">Clear</button>
+
+        <br>
+
+        <label>
+            Search:
+            <input type="text" name="search">
+            <button type="submit" name="action" value="search">Search</button><br>
+        </label>
+    </form>
+
+    <table border="1">
+        <thead>
+            <th>Code</th>
+            <th>Full Name</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th>Action</th>
+        </th>
+        <tbody>
+            <% employees.forEach(employee => { %>
+                <tr>
+                <td><%= employee.employeeCode %></td>
+                <td><%= employee.firstName + " " + employee.lastName%></td>
+                <td><%= employee.department %></td>
+                <td><%= employee.position %></td>
+                <td><a href="/<%=employee.employeeCode%> ">Edit</a>/<a href="/<%=employee.employeeCode%>/delete">Delete</a></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+
+</html>
